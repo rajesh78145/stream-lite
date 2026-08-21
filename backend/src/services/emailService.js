@@ -1,10 +1,19 @@
-const resendApiKey = process.env.RESEND_API_KEY;
-const emailFrom =
-  process.env.EMAIL_FROM || "Stream-Lite <onboarding@resend.dev>";
+import nodemailer from "nodemailer";
 
-if (!resendApiKey) {
-  throw new Error("RESEND_API_KEY environment variable is missing");
+const gmailUser = process.env.GMAIL_USER;
+const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+
+if (!gmailUser || !gmailAppPassword) {
+  throw new Error("Gmail SMTP environment variables are missing");
 }
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: gmailUser,
+    pass: gmailAppPassword,
+  },
+});
 
 const BASE_STYLES = {
   wrapper: `
@@ -303,28 +312,13 @@ const createPlanUpgradeEmail = ({
 };
 
 const sendEmail = async ({ email, subject, text, html }) => {
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${resendApiKey}`,
-    },
-    body: JSON.stringify({
-      from: emailFrom,
-      to: [email],
-      subject,
-      text,
-      html,
-    }),
+  return transporter.sendMail({
+    from: `"Stream-Lite" <${gmailUser}>`,
+    to: email,
+    subject,
+    text,
+    html,
   });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data?.message || `Resend API error: ${response.status}`);
-  }
-
-  return data;
 };
 
 export const sendOtpEmail = async (email, otp, purpose = "login") => {
