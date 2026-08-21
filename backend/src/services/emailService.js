@@ -1,4 +1,7 @@
 import nodemailer from "nodemailer";
+import dns from "node:dns";
+
+dns.setDefaultResultOrder("ipv4first");
 
 const gmailUser = process.env.GMAIL_USER;
 const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
@@ -8,13 +11,15 @@ if (!gmailUser || !gmailAppPassword) {
 }
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  requireTLS: true,
   auth: {
     user: gmailUser,
     pass: gmailAppPassword,
   },
 });
-
 const BASE_STYLES = {
   wrapper: `
     margin: 0;
