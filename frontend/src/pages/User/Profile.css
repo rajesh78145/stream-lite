@@ -1,0 +1,224 @@
+.profile-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s ease,
+    opacity 0.25s ease;
+}
+
+.profile-accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.profile-accordion-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.profile-setting-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s ease,
+    opacity 0.22s ease;
+}
+
+.profile-setting-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.profile-setting-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.profile-chevron {
+  transition:
+    transform 0.3s ease,
+    color 0.2s ease;
+}
+
+.profile-chevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+.profile-chevron-down {
+  transition: transform 0.3s ease;
+}
+
+.profile-chevron-down[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+.profile-dropdown {
+  transform-origin: top;
+  animation: profileDropdownIn 0.18s ease-out;
+}
+
+@keyframes profileDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scaleY(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.profile-toggle {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.profile-toggle-dot {
+  transition: transform 0.25s ease;
+}
+
+.profile-toggle-dot[data-active="true"] {
+  transform: translateX(20px);
+}
+.profile-preferences-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .profile-preferences-card {
+  background: #171717;
+  border-color: #2d2d2d;
+}
+
+.profile-setting-row {
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-setting-row:hover {
+  background: rgba(21, 94, 228, 0.035);
+}
+
+.dark .profile-setting-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.profile-language-list {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 0.28s ease,
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.profile-language-list[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-language-list-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.profile-language-option {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    padding-left 0.18s ease;
+}
+
+.profile-language-option:hover {
+  background: rgba(21, 94, 228, 0.06);
+  padding-left: 14px;
+}
+
+.dark .profile-language-option:hover {
+  background: rgba(21, 94, 228, 0.1);
+}
+
+.profile-toggle {
+  border: 1px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.profile-toggle-off {
+  background: #d1d5db;
+  border-color: #c4c8cf;
+}
+
+.dark .profile-toggle-off {
+  background: #3a3a3a;
+  border-color: #4a4a4a;
+}
+
+.profile-toggle-on {
+  background: #155ee4;
+  border-color: #155ee4;
+  box-shadow: 0 0 12px rgba(21, 94, 228, 0.22);
+}
+
+.profile-toggle-dot {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.profile-toggle-dot-off {
+  transform: translateX(0);
+}
+
+.profile-toggle-dot-on {
+  transform: translateX(20px);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+}
+
+.profile-focus-reset {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.profile-theme-choice {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-theme-choice:hover {
+  transform: translateY(-1px);
+}
+.profile-language-list {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    grid-template-rows 0.28s ease,
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.profile-language-list[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-language-list-inner {
+  min-height: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-surface: #111111;
+  --bg-input: #000000;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  --accent-blue: #155ee4;
+  --accent-blue-hover: #0f4fc7;
+  --accent-red: #c50036;
+  --nav-bg: #090909;
+  --nav-hover-bg: #151515;
+  --nav-active-bg: #1b1b1b;
+  --nav-text: #969696;
+  --nav-hover-text: #ffffff;
+  --nav-active-text: #ffffff;
+  --nav-indicator: #ffffff;
+
+  --nav-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(255, 255, 255, 0.025);
+
+  --nav-active-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.24), 0 0 14px rgba(255, 255, 255, 0.035);
+}
+
+:root.light {
+  --bg-primary: #f4f6f8;
+  --bg-secondary: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-input: #f8fafc;
+
+  --text-primary: #111111;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --border-color: #e2e5e9;
+
+  --accent-blue: #155ee4;
+  --accent-blue-hover: #0f4fc7;
+  --accent-red: #c50036;
+  --nav-bg: #ffffff;
+  --nav-hover-bg: #f4f4f4;
+  --nav-active-bg: #ebebeb;
+  --nav-text: #777777;
+  --nav-hover-text: #111111;
+  --nav-active-text: #111111;
+  --nav-indicator: #111111;
+
+  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.08), 0 0 18px rgba(0, 0, 0, 0.025);
+
+  --nav-active-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.07), 0 0 14px rgba(0, 0, 0, 0.025);
+}
+
+:root.dark {
+  --bg-primary: #000000;
+  --bg-secondary: #0d0d0d;
+  --bg-surface: #111111;
+  --bg-input: #000000;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --border-color: rgba(255, 255, 255, 0.1);
+  --nav-bg: #090909;
+  --nav-hover-bg: #151515;
+  --nav-active-bg: #1b1b1b;
+  --nav-text: #969696;
+  --nav-hover-text: #ffffff;
+  --nav-active-text: #ffffff;
+  --nav-indicator: #ffffff;
+
+  --nav-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28), 0 0 18px rgba(255, 255, 255, 0.025);
+
+  --nav-active-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.24), 0 0 14px rgba(255, 255, 255, 0.035);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--bg-primary);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+.nav-shell {
+  background-color: var(--nav-bg);
+  box-shadow: var(--nav-shadow);
+}
+
+.nav-item-active {
+  box-shadow: var(--nav-active-shadow);
+}
+.theme-bg {
+  background-color: var(--bg-primary);
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+}
+
+.theme-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.theme-input {
+  background-color: var(--bg-input);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-border-soft {
+  border-color: color-mix(in srgb, var(--border-color) 70%, transparent);
+}
+
+.theme-hover-bg:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 5%, transparent);
+}
+.theme-placeholder::placeholder {
+  color: var(--text-muted);
+  opacity: 0.45;
+}
+.theme-divider {
+  background-color: var(--border-color);
+}
+.theme-link:hover {
+  color: var(--text-primary);
+}
+
+.download-toast-border {
+  position: relative;
+  padding: 1px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.download-toast-border::before {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  background: conic-gradient(
+    from 0deg,
+    #155ee4,
+    #c50036,
+    #ffea66,
+    #ffffff,
+    #155ee4
+  );
+  animation: downloadToastRotate 3s linear infinite;
+}
+
+.download-toast-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  border-radius: 0.7rem;
+  background: #000000;
+
+  padding: 0.75rem 1rem;
+
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 12px rgba(21, 94, 228, 0.18),
+    0 0 18px rgba(197, 0, 54, 0.12);
+}
+
+@keyframes downloadToastRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bgFloatOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(90px, 55px, 0);
+  }
+}
+
+@keyframes bgFloatTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(-80px, -60px, 0);
+  }
+}
+
+@keyframes bgPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+@keyframes bgPulseSlow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.18);
+    opacity: 0.6;
+  }
+}
+
+@keyframes particleUp {
+  0% {
+    transform: translate3d(0, 20px, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate3d(18px, -50px, 0);
+  }
+
+  85% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate3d(-8px, -110px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes particleDown {
+  0% {
+    transform: translate3d(0, -20px, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate3d(-20px, 45px, 0);
+  }
+
+  85% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translate3d(10px, 105px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes lightPointOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate3d(120px, -70px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes lightPointTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translate3d(-100px, 80px, 0);
+    opacity: 0.8;
+  }
+}
+
+@keyframes lightPointThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translate3d(70px, 100px, 0);
+    opacity: 0.75;
+  }
+}
+
+@keyframes shineOne {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.5;
+  }
+
+  75% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateX(500vw);
+    opacity: 0;
+  }
+}
+
+@keyframes shineTwo {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.4;
+  }
+
+  80% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateX(450vw);
+    opacity: 0;
+  }
+}
+
+@keyframes ringOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translate3d(40px, -25px, 0) scale(1.12);
+    opacity: 0.5;
+  }
+}
+
+@keyframes ringTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate3d(-35px, 20px, 0) scale(1.08);
+    opacity: 0.45;
+  }
+}
+
+.animate-bg-float-one {
+  animation: bgFloatOne 18s ease-in-out infinite;
+}
+
+.animate-bg-float-two {
+  animation: bgFloatTwo 21s ease-in-out infinite;
+}
+
+.animate-bg-pulse {
+  animation: bgPulse 8s ease-in-out infinite;
+}
+
+.animate-bg-pulse-slow {
+  animation: bgPulseSlow 11s ease-in-out infinite;
+}
+
+.animate-particle-up {
+  animation: particleUp linear infinite;
+}
+
+.animate-particle-down {
+  animation: particleDown linear infinite;
+}
+
+.animate-light-point-one {
+  animation: lightPointOne 8s ease-in-out infinite;
+}
+
+.animate-light-point-two {
+  animation: lightPointTwo 11s ease-in-out infinite;
+}
+
+.animate-light-point-three {
+  animation: lightPointThree 9s ease-in-out infinite;
+}
+
+.animate-shine-one {
+  animation: shineOne 14s linear infinite;
+}
+
+.animate-shine-two {
+  animation: shineTwo 18s linear infinite;
+}
+
+.animate-ring-one {
+  animation: ringOne 14s ease-in-out infinite;
+}
+
+.animate-ring-two {
+  animation: ringTwo 17s ease-in-out infinite;
+}
