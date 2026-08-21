@@ -3,7 +3,7 @@ import { io } from "socket.io-client";
 
 const SOCKET_URL = import.meta.env.VITE_API_URL
   ? import.meta.env.VITE_API_URL.replace("/api", "")
-  : "http://localhost:5000";
+  : window.location.origin;
 
 export const useWatchPartySocket = (roomId, user) => {
   const [socket, setSocket] = useState(null);
@@ -49,12 +49,10 @@ export const useWatchPartySocket = (roomId, user) => {
         roomId,
         user: partyUser,
       });
-      
     },
     [roomId, user?.id, user?.user_metadata?.full_name, user?.email],
   );
 
-  
   useEffect(() => {
     const socketInstance = io(SOCKET_URL, {
       transports: ["polling", "websocket"],
@@ -110,7 +108,6 @@ export const useWatchPartySocket = (roomId, user) => {
         playing,
         currentTime,
       });
-      
 
       setJoinedRoom(joinedRoomId);
       setParticipants(roomParticipants || []);
