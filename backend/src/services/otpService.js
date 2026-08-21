@@ -104,7 +104,9 @@ export const createOtpAndSendInBackground = async (
     otp,
   });
 
-  await sendOtpEmail(email, otp, purpose);
+   sendOtpEmail(email, otp, purpose).catch((error) => {
+    console.error("OTP email failed:", error.message);
+  });
 
   return {
     expiresAt,
