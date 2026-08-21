@@ -1,25 +1,10 @@
-import nodemailer from "nodemailer";
-import dns from "node:dns";
+import { Resend } from "resend";
 
-dns.setDefaultResultOrder("ipv4first");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-const gmailUser = process.env.GMAIL_USER;
-const gmailAppPassword = process.env.GMAIL_APP_PASSWORD;
+const emailFrom =
+  process.env.EMAIL_FROM || "Stream-Lite <no-reply@streamlite.linkpc.net>";
 
-if (!gmailUser || !gmailAppPassword) {
-  throw new Error("Gmail SMTP environment variables are missing");
-}
-
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false,
-  requireTLS: true,
-  auth: {
-    user: gmailUser,
-    pass: gmailAppPassword,
-  },
-});
 const BASE_STYLES = {
   wrapper: `
     margin: 0;
@@ -317,13 +302,19 @@ const createPlanUpgradeEmail = ({
 };
 
 const sendEmail = async ({ email, subject, text, html }) => {
-  return transporter.sendMail({
-    from: `"Stream-Lite" <${gmailUser}>`,
-    to: email,
+  const { data, error } = await resend.emails.send({
+    from: emailFrom,
+    to: [email],
     subject,
     text,
     html,
   });
+
+  if (error) {
+    throw new Error(error.message || "Failed to send email");
+  }
+
+  return data;
 };
 
 export const sendOtpEmail = async (email, otp, purpose = "login") => {
