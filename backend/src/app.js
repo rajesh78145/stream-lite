@@ -52,4 +52,56 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+app.get("/", (req, res) => {
+  res.status(200).send(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Stream-Lite API</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+          body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+          }
+
+          .container {
+            text-align: center;
+            padding: 30px;
+          }
+
+          h1 {
+            margin-bottom: 10px;
+          }
+
+          p {
+            color: #94a3b8;
+          }
+
+          .status {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #14532d;
+            color: #bbf7d0;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <h1>Stream-Lite API 🚀</h1>
+          <p>Backend service is running.</p>
+          <span class="status">● Online</span>
+        </div>
+      </body>
+    </html>
+  `);
+});
+
 export default app;
