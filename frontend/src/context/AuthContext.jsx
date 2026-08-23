@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
       } = await supabase.auth.getSession();
       if (!mounted) return;
 
-      console.log("ACCESS TOKEN:", currentSession?.access_token);
+      
 
       setSession(currentSession);
       setUser(currentSession?.user || null);
