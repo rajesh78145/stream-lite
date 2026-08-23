@@ -14,12 +14,6 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import { authMiddleware } from "./middleware/authMiddleware.js";
 
 const app = express();
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const publicPath = path.join(__dirname, "../public");
-
-app.use(express.static(publicPath));
 
 app.use(
   helmet({
@@ -56,10 +50,6 @@ app.get("/api/health", (req, res) => {
     success: true,
     message: "Stream-Lite backend is running",
   });
-});
-
-app.get("/{*splat}", (req, res) => {
-  res.sendFile(path.join(publicPath, "index.html"));
 });
 
 export default app;
