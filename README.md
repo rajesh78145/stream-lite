@@ -8,25 +8,6 @@ A full-stack web application for video-related functionality, user authenticatio
 
 ---
 
-## ⚠️ Important Review Notice
-
-The deployed application currently has a limitation with **email OTP delivery**.
-
-The backend successfully generates and verifies OTPs, but production email delivery is currently affected by restrictions on the deployed email/SMTP service. Therefore, **email/password Login and Registration may not receive the OTP email**.
-
-### Recommended Login Method
-
-For reviewing the deployed application, please use:
-
-- **Google Login**
-- **Facebook Login**
-
-These authentication methods allow the application to be accessed without depending on email OTP delivery.
-
-> The OTP generation and verification functionality is implemented in the backend. The current issue is limited to production email delivery.
-
----
-
 ## 🌐 Live Application
 
 ### Frontend
@@ -75,3 +56,6 @@ The application follows a separated frontend/backend architecture.
 Frontend → Vercel
 Backend  → Render
 Database → Supabase PostgreSQL
+```
+
+## 📌 Service is Down Now
